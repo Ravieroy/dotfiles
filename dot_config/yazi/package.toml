@@ -1,0 +1,27 @@
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "4c63ed3"
+hash = "7b625412411be411153886894d9acaf"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:git"
+rev = "4c63ed3"
+hash = "88e56a64b7ce7c4314427452343fef17"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:piper"
+rev = "4c63ed3"
+hash = "e0d59bd47866a6a574c74574097e5070"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:zoom"
+rev = "4c63ed3"
+hash = "e8e279463ee99c940e6945a14cf4aa9e"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:chmod"
+rev = "4c63ed3"
+hash = "5b1c276b75cae91cbbdbe7863f39a540"
+
+[flavor]
+deps = []
