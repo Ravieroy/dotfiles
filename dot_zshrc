@@ -1,0 +1,163 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+
+setopt APPEND_HISTORY
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt HIST_IGNORE_SPACE
+
+
+# Change directory by typing its path without "cd"
+setopt AUTO_CD
+
+# Allow comments in the interactive shell
+setopt INTERACTIVE_COMMENTS
+
+# Do not overwrite files accidentally with >
+setopt NO_CLOBBER
+
+
+# ------------------------------------------------------------
+# Key bindings
+# ------------------------------------------------------------
+
+# Emacs-style key bindings
+bindkey -e
+
+# Home and End keys
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+
+# Delete key
+bindkey '^[[3~' delete-char
+
+# forward and backward key binding
+bindkey '\e[1;5D' backward-word
+bindkey '\e[1;5C' forward-word
+
+# ------------------------------------------------------------
+# Tab completion
+# ------------------------------------------------------------
+
+# Load menu completion support before compinit
+zmodload zsh/complist
+
+autoload -Uz compinit
+compinit
+
+# Show a selectable completion menu
+zstyle ':completion:*' menu select
+
+# Case-insensitive completion
+zstyle ':completion:*' matcher-list \
+    'm:{a-zA-Z}={A-Za-z}'
+
+# Group completion results by category
+zstyle ':completion:*' group-name ''
+
+# Add descriptions to completion groups
+zstyle ':completion:*:descriptions' format '%F{yellow}%d%f'
+
+# Use LS_COLORS for completion results when available
+if [[ -n "$LS_COLORS" ]]; then
+    zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi
+
+
+
+# ------------------------------------------------------------
+# Prompt
+# ------------------------------------------------------------
+
+autoload -Uz colors
+colors
+
+# username@hostname:current-directory %
+PROMPT='%F{cyan}%n@%m%f:%F{blue}%~%f %# '
+
+#PATHS
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.scripts:$PATH"
+export PATH="$HOME/.fzf-scripts:$PATH"
+# export PATH="/usr/local/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+
+#My aliases
+if [ -e $HOME/.sh_aliases ]; then
+    source $HOME/.sh_aliases
+fi
+
+#My shell functions
+if [ -e $HOME/.sh_functions ]; then
+    source $HOME/.sh_functions
+fi
+
+# fzf exports
+export FZF_DEFAULT_OPTS="--height=90% --layout=reverse --info=inline --border --margin=1,5 --padding=1 --preview 'bat --color=always {}'"
+export FZF_DEFAULT_COMMAND="fd --type f"
+export FZF_ALT_C_COMMAND="fd --type d . --color=never --hidden"
+export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -50'"
+source /usr/share/fzf/shell/key-bindings.zsh
+export EDITOR=nvim
+
+eval "$(zoxide init zsh)"
+
+
+# ------------------------------------------------------------
+# Autosuggestions
+# ------------------------------------------------------------
+
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+
+source "$HOME/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+# Ctrl+F accepts the entire suggestion
+bindkey '^F' autosuggest-accept
+
+# ------------------------------------------------------------
+# Syntax highlighting
+# Keep this as the last sourced plugin
+# ------------------------------------------------------------
+
+source "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+source ~/powerlevel10k/powerlevel10k.zsh-theme
+
+# History substring search
+source ~/.local/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+
+HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
+
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/raviroy/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/raviroy/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/raviroy/anaconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/raviroy/anaconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+unset GIT_ASKPASS SSH_ASKPASS SSH_ASKPASS_REQUIRE

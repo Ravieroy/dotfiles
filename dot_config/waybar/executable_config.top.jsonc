@@ -1,0 +1,318 @@
+[
+    {
+        "layer": "top",
+        "position": "top",
+        "output": "eDP-1",
+        "modules-center": [
+            "hyprland/workspaces",
+        ],
+        "modules-left": [
+            "custom/uptime",
+            "cpu",
+            "memory",
+            "custom/updates",
+            "custom/hidden_windows",
+        ],
+        "modules-right": [
+            "disk",
+            "disk#external",
+            // "custom/bt_keyboard",
+            "network",
+            "backlight",
+            "pulseaudio",
+            "temperature",
+            "clock",
+            "battery",
+            "custom/exit",
+            "tray"
+        ],
+        "custom/bt_keyboard": {
+            "format": "{}",
+            "exec": "/home/raviroy/.scripts/bt_keyboard_battery.sh",
+            "interval": 60,
+            "signal": 10
+        },
+        // Power Menu
+        "custom/exit": {
+            // "format": " ",
+            "format": "",
+            "on-click": "bash -c wlogout",
+            "on-click-right": "hyprlock",
+            "tooltip-format": "Left: Power menu\nRight: Lock screen"
+        },
+        "custom/hidden_windows": {
+            "format": "{}",
+            "exec": "~/.config/hypr/scripts/hidden_windows.sh",
+            "interval": 2,
+            "on-click": "~/.config/hypr/scripts/hidden_windows.sh --click",
+            "tooltip": true,
+            "tooltip-format": "Hidden windows count"
+        },
+        "disk#external": {
+            "format": " {percentage_used}%",
+            "path": "/run/media/raviroy/T7",
+            "interval": 30,
+            "tooltip": true,
+            "tooltip-format": "T7 SSD\nUsed: {used}\nFree: {free}\nTotal: {total}\nUsage: {percentage_used}%",
+        },
+        "custom/updates": {
+            "interval": 1800,
+            "exec": "bash -c 'dnf check-update 2>/dev/null | grep -v ^$ | wc -l'",
+            "return-type": "int",
+            "format": " {} updates",
+            "tooltip": "Fedora updates available",
+        },
+        "custom/uptime": {
+            "interval": 60,
+            "exec": "/home/raviroy/.scripts/uptime.sh",
+            "format": " {}",
+            "tooltip": "System uptime",
+            "return-type": "string"
+        },
+        "hyprland/workspaces": {
+            "format": "{icon}",
+            "sort-by": "number",
+            "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+            "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+            "format-icons": {
+                "1": "1: ",
+                "2": "2: ",
+                "3": "3: ",
+                "4": "4: ",
+                "5": "5: ",
+                "6": "󰖟",
+                "7": "",
+                "8": "",
+                "9": "Z",
+                "10": "",
+                "11": "11: ",
+                "12": "12: ",
+                "13": "13: ",
+                "14": "14: ",
+                "15": "15: ",
+                "16": "",
+                "17": "",
+                "18": "",
+                "19": "",
+                "20": "20: ",
+                "default": ""
+            }
+        },
+        "clock": {
+            "interval": 1,
+            "format": " {:%I:%M %p}", // AM PM format
+            //"format": " {:%H:%M:%S}",
+            "format-alt": " {:%H:%M   %Y, %d %B, %A}",
+            "tooltip-format": "<tt><small>{calendar}</small></tt>",
+            "calendar": {
+                "mode": "month",
+                "mode-mon-col": 3,
+                "weeks-pos": "right",
+                "on-scroll": 1,
+                "format": {
+                    "months": "<span color='#ffead3'><b>{}</b></span>",
+                    "days": "<span color='#ecc6d9'><b>{}</b></span>",
+                    "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+                    "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                    "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+                }
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        },
+        "battery": {
+            "states": {
+                "warning": 30,
+                "critical": 15
+            },
+            "format": "{icon} {capacity}%",
+            "format-charging": " {capacity}%",
+            "format-icons": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "interval": 30
+        },
+        "cpu": {
+            "format": " {usage}%",
+            "tooltip": false
+        },
+        "memory": {
+            "interval": 10,
+            "format": "󰾆 {used:0.1f}G ",
+            "format-alt": "{percentage}% 󰾆",
+            "format-alt-click": "click",
+            "tooltip": true,
+            "tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
+        },
+        "disk": {
+            "interval": 30,
+            //"format": "",
+            "path": "/",
+            //"format-alt-click": "click",
+            "format": "󰋜 {percentage_used}%",
+            //"tooltip": true,
+            "tooltip-format": "{used} used out of {total} on {path} ({percentage_used}%)",
+        },
+        "network": {
+            "format-wifi": " {essid} ({signalStrength}%)",
+            "format-ethernet": " {ipaddr}",
+            "format-disconnected": "󰌙 ",
+            "tooltip": false
+        },
+        "pulseaudio": {
+            "format": " {volume}%",
+            "format-muted": " Muted",
+            "tooltip": false
+        },
+        "backlight": {
+            "format": "☀ {percent}%",
+            "tooltip": false
+        },
+        "temperature": {
+            "hwmon-path": "/sys/class/thermal/thermal_zone0/temp",
+            "critical-threshold": 75,
+            "format": "{icon} {temperatureC}°C",
+            "format-icons": [
+                "",
+                "",
+                ""
+            ],
+            "tooltip": true
+        },
+        "tray": {
+            "spacing": 6
+        }
+    },
+    // Separate bar for external monitor
+    {
+        "layer": "top",
+        "position": "top",
+        "output": "HDMI-A-1",
+        "modules-center": [
+            "hyprland/workspaces",
+        ],
+        "modules-left": [
+            "cpu",
+            "memory",
+            "custom/hidden_windows",
+            "hyprland/window",
+        ],
+        "modules-right": [
+            "clock",
+            "battery",
+            "custom/exit",
+            "tray"
+        ],
+        // Power Menu
+        "custom/exit": {
+            "format": "",
+            "on-click": "bash -c wlogout",
+            "on-click-right": "hyprlock",
+            "tooltip-format": "Left: Power menu\nRight: Lock screen"
+        },
+        "custom/hidden_windows": {
+            "format": "{}",
+            "exec": "~/.config/hypr/scripts/hidden_windows.sh",
+            "interval": 2,
+            "on-click": "~/.config/hypr/scripts/hidden_windows.sh --click",
+            "tooltip": true,
+            "tooltip-format": "Hidden windows count"
+        },
+        "hyprland/workspaces": {
+            "format": "{icon}",
+            "sort-by": "number",
+            "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+            "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+            "format-icons": {
+                "1": "1: ",
+                "2": "2: ",
+                "3": "3: ",
+                "4": "4: ",
+                "5": "5: ",
+                "6": "󰖟",
+                "7": "",
+                "8": "",
+                "9": "Z",
+                "10": "",
+                "11": "11: ",
+                "12": "12: ",
+                "13": "13: ",
+                "14": "14: ",
+                "15": "15: ",
+                "16": "",
+                "17": "",
+                "18": "",
+                "19": "",
+                "20": "20: ",
+                "default": ""
+            }
+        },
+        "clock": {
+            "interval": 1,
+            "format": " {:%I:%M %p}", // AM PM format
+            //"format": " {:%H:%M:%S}",
+            "format-alt": " {:%H:%M   %Y, %d %B, %A}",
+            "tooltip-format": "<tt><small>{calendar}</small></tt>",
+            "calendar": {
+                "mode": "month",
+                "mode-mon-col": 3,
+                "weeks-pos": "right",
+                "on-scroll": 1,
+                "format": {
+                    "months": "<span color='#ffead3'><b>{}</b></span>",
+                    "days": "<span color='#ecc6d9'><b>{}</b></span>",
+                    "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+                    "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                    "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+                }
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        },
+        "battery": {
+            "states": {
+                "warning": 30,
+                "critical": 15
+            },
+            "format": "{icon} {capacity}%",
+            "format-charging": " {capacity}%",
+            "format-icons": [
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+            "interval": 30
+        },
+        "cpu": {
+            "format": " {usage}%",
+            "tooltip": false
+        },
+        "memory": {
+            "interval": 10,
+            "format": "󰾆 {used:0.1f}G ",
+            "format-alt": "{percentage}% 󰾆",
+            "format-alt-click": "click",
+            "tooltip": true,
+            "tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
+        },
+        "tray": {
+            "spacing": 6
+        }
+    },
+]

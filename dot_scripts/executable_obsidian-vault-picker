@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Format:
+# "Display Name|Absolute path to vault"
+VAULTS=(
+  "Writing Notes|/home/raviroy/Documents/writing/02-Writing-Notes/"
+  "World building|/home/raviroy/Documents/writing/01-color/02-obsidian/"
+)
+
+if command -v fuzzel >/dev/null 2>&1; then
+  PICKER=(fuzzel --dmenu --prompt "Vault: ")
+elif command -v wofi >/dev/null 2>&1; then
+  PICKER=(wofi --dmenu --prompt "Vault")
+elif command -v rofi >/dev/null 2>&1; then
+  PICKER=(rofi -dmenu -p "Vault")
+else
+  notify-send "Obsidian" "Install fuzzel, wofi, or rofi"
+  exit 1
+fi
+
+SELECTED_NAME="$(
+  printf '%s\n' "${VAULTS[@]}" |
+    awk -F'|' '{print $1}' |
+    "${PICKER[@]}"
+)"
+
+[[ -z "${SELECTED_NAME:-}" ]] && exit 0
+
+SELECTED_PATH="$(
+  printf '%s\n' "${VAULTS[@]}" |
+    awk -F'|' -v name="$SELECTED_NAME" '$1 == name {print $2; exit}'
+)"
+
+if [[ ! -d "$SELECTED_PATH" ]]; then
+  notify-send "Obsidian" "Vault not found: $SELECTED_PATH"
+  exit 1
+fi
+
+ENCODED_PATH="$(
+  python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$SELECTED_PATH"
+)"
+
+xdg-open "obsidian://open?path=$ENCODED_PATH"
